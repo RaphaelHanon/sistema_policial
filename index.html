@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Projeto acadêmico: sistema fictício de acompanhamento de casos policiais.">
     <title>Sistema de Investigação Policial</title>
-    <link rel="stylesheet" href="reset.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -72,10 +72,11 @@
 
                 <section class="card" id="suspeitos">
                     <h3>Suspeitos</h3>
+                    <!-- data-nivel: 1 a 3, o JavaScript usa isso para classificar a suspeita -->
                     <ul class="registro suspeitos">
-                        <li>João Santos</li>
-                        <li>Marcos Oliveira</li>
-                        <li>Pedro Costa</li>
+                        <li data-nivel="3">João Santos</li>
+                        <li data-nivel="2">Marcos Oliveira</li>
+                        <li data-nivel="1">Pedro Costa</li>
                     </ul>
                 </section>
 
@@ -115,7 +116,7 @@
         <p>Sistema de Investigação Policial &ndash; Projeto acadêmico</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>
