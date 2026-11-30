@@ -62,6 +62,40 @@
                         <dt>Local</dt>
                         <dd>Centro da cidade</dd>
                     </dl>
+                    <!-- link externo, abre em outra aba (target="_blank") sem dar acesso da nova aba à nossa página (rel="noopener noreferrer") -->
+                    <p>Protocolo baseado no <a href="https://www.gov.br/pf/pt-br" target="_blank"
+                            rel="noopener noreferrer">site da Polícia Federal</a>.</p>
+                </section>
+
+                <section class="card largo" id="casos-recentes">
+                    <h3>Casos recentes</h3>
+                    <table>
+                        <caption>Últimos casos registrados</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Nº do caso</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Investigador</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>Em andamento</td>
+                                <td>Carlos Silva</td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>Resolvido</td>
+                                <td>Ana Pereira</td>
+                            </tr>
+                            <tr>
+                                <td>003</td>
+                                <td>Arquivado</td>
+                                <td>Carlos Silva</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </section>
 
                 <section class="card">
@@ -80,6 +114,33 @@
                     </ul>
                 </section>
 
+                <section class="card largo" id="novo-suspeito">
+                    <h3>Registrar suspeito</h3>
+                    <form>
+                        <fieldset>
+                            <legend>Dados do suspeito</legend>
+
+                            <label for="nome-suspeito">Nome completo</label>
+                            <input type="text" id="nome-suspeito" name="nome-suspeito" required>
+
+                            <label for="nivel-suspeito">Nível de suspeita (1 a 3)</label>
+                            <input type="number" id="nivel-suspeito" name="nivel-suspeito" min="1" max="3" required>
+
+                            <label for="status-suspeito">Status</label>
+                            <select id="status-suspeito" name="status-suspeito">
+                                <option value="investigacao">Em investigação</option>
+                                <option value="liberado">Liberado</option>
+                                <option value="preso">Preso</option>
+                            </select>
+
+                            <label for="obs-suspeito">Observações</label>
+                            <textarea id="obs-suspeito" name="obs-suspeito" rows="3"></textarea>
+                        </fieldset>
+
+                        <button type="submit">Registrar</button>
+                    </form>
+                </section>
+
                 <section class="card" id="evidencias">
                     <h3>Evidências</h3>
                     <ul class="registro evidencias">
@@ -91,6 +152,7 @@
 
                 <section class="card largo" id="depoimento">
                     <h3>Vídeo do depoimento</h3>
+                    <!-- TODO: quando tiver o vídeo real, adicionar 2º formato (webm), poster e <track> de legenda -->
                     <video controls width="400">
                         <source src="depoimento.mp4" type="video/mp4">
                         Seu navegador não suporta vídeo.
