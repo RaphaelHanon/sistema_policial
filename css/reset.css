@@ -1,0 +1,32 @@
+/* Reset básico: tira os espaçamentos padrão do navegador
+   e deixa todo mundo usando box-sizing: border-box */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* evita que imagem/vídeo "estourem" o container */
+img,
+video {
+    max-width: 100%;
+    display: block;
+}
+
+/* herda a fonte do body nos campos de formulário */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* listas sem marcador por padrão (quem precisar de bolinha, estiliza à parte) */
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
