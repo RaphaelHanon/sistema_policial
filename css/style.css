@@ -1,4 +1,4 @@
-/* ---------- Variáveis ---------- */
+/* Variáveis */
 :root {
     --azul: #1a3c6e;
     --azul-escuro: #12294d;
@@ -12,7 +12,9 @@
     --sombra: 0 2px 8px rgba(18, 41, 77, 0.12);
 }
 
-/* ---------- Base ---------- */
+/* Base */
+/* fonte em rem em tudo: respeita o tamanho de fonte que a pessoa configurou
+   no navegador, diferente do px que ignora essa configuração */
 html {
     font-size: 100%;
 }
@@ -61,7 +63,7 @@ a:active {
     outline-offset: 2px;
 }
 
-/* ---------- Navbar (Flexbox + sticky) ---------- */
+/* Navbar (Flexbox + sticky) */
 .navbar {
     grid-area: navegacao;
     position: sticky;
@@ -187,7 +189,7 @@ a:active {
     }
 }
 
-/* ---------- Topo e rodapé ---------- */
+/* Topo e rodapé */
 .topo {
     grid-area: topo;
     max-width: 60rem;
@@ -215,7 +217,7 @@ a:active {
     border-top: 1px solid var(--borda);
 }
 
-/* ---------- Conteúdo (Grid responsivo) ---------- */
+/* Conteúdo (Grid responsivo) */
 .conteudo {
     grid-area: conteudo;
     max-width: 60rem;
@@ -242,6 +244,12 @@ a:active {
     border: 1px solid var(--borda);
     border-radius: var(--raio);
     box-shadow: var(--sombra);
+    transition: transform 0.2s ease;
+}
+
+/* leve "levantada" do card ao passar o mouse, sem mudar o layout da página */
+.card:hover {
+    transform: translateY(-3px);
 }
 
 /* Etiqueta de evidência no topo de cada card */
@@ -293,14 +301,81 @@ a:active {
     border-bottom: none;
 }
 
+/* Tabela de casos recentes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+caption {
+    text-align: left;
+    margin-bottom: 0.5rem;
+    color: var(--texto-suave);
+}
+
+th,
+td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background: var(--papel);
+}
+
 /* Formulário e vídeo */
 label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
 }
 
 input[type="file"] {
     max-width: 100%;
+}
+
+fieldset {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--card);
+    color: var(--texto);
+}
+
+button[type="submit"] {
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: var(--raio);
+    background: var(--azul);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background: var(--azul-escuro);
+    transform: translateY(-2px);
 }
 
 .transcricao {
@@ -319,4 +394,41 @@ input[type="file"] {
 
 #grafico-casos {
     display: block;
+}
+
+/* Selo de nível de suspeita (criado via JS, Aula 11) */
+.selo-nivel {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.nivel-alto {
+    background: #c0392b;
+}
+
+.nivel-medio {
+    background: #b45309;
+}
+
+.nivel-baixo {
+    background: #107c41;
+}
+
+/* Resumo do caso (painel criado via JS, Aula 11) */
+/* fica fora da .grade (foi inserido logo depois do <h2>), por isso precisa do próprio espaçamento */
+.resumo-caso {
+    margin-bottom: 1.25rem;
+}
+
+.resumo-caso ul {
+    list-style: none;
+}
+
+.resumo-caso li {
+    padding: 0.25rem 0;
 }
