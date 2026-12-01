@@ -20,6 +20,8 @@ Funcionalidades
 Objetivo
 O projeto foi desenvolvido com o objetivo de praticar os conhecimentos adquiridos em desenvolvimento web, utilizando HTML, CSS e JavaScript.
 
+Foi usado IA para me ajudar a aprender alguns assunto que tive dificuldade e para me ensinar a otimizar o código além de deixar ele semântico, ela me ajudou na validação de requisitos e na correção de bugs que não consegui arrumar de jeito nenhum
+
 Autor
 Raphael Hanon
 
