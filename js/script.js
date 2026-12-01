@@ -101,47 +101,63 @@ const CLASSE_DO_NIVEL = {
     'Baixa': 'nivel-baixo'
 };
 
-const itensSuspeitos = document.querySelectorAll('.suspeitos li');
-
-// guarda os dados de todos os suspeitos ANTES de mexer no HTML deles
-// (senão o selo que a gente cria depois entraria no textContent também)
-const suspeitos = Array.from(itensSuspeitos, lerSuspeito);
-
-// Planejamento:
-// Tema: nível de suspeita dos suspeitos do caso
-// Entrada: array "suspeitos" (nome, nivel, status), lido do HTML
-// Processamento: soma os níveis com for...of (acumulador) e procura, com while,
-//                o primeiro suspeito de nível 3 (suspeita alta)
-// Saída: duas variáveis usadas depois no painel de resumo da página
-
-// for...of com acumulador: soma o nível de todos os suspeitos
-let somaNiveis = 0;
-for (const suspeito of suspeitos) {
-    somaNiveis += suspeito.nivel;
-}
-
-// while: procura o primeiro suspeito de nível 3, parando assim que encontra
-let indice = 0;
-let primeiraSuspeitaAlta = null;
-while (indice < suspeitos.length && !primeiraSuspeitaAlta) {
-    if (suspeitos[indice].nivel === 3) {
-        primeiraSuspeitaAlta = suspeitos[indice];
-    }
-    indice++;
-}
-
-// Para cada suspeito, cria um selinho com o ícone do status + a etiqueta de nível
-itensSuspeitos.forEach((item, i) => {
-    const suspeito = suspeitos[i];
+// Cria o selinho (ícone do status + etiqueta do nível) de um suspeito
+function criarSeloDeSuspeita(suspeito) {
     const etiqueta = classificarNivel(suspeito.nivel);
 
     const selo = document.createElement('span');
     selo.className = 'selo-nivel ' + CLASSE_DO_NIVEL[etiqueta];
     selo.textContent = `${iconeDoStatus(suspeito.status)} ${etiqueta}`;
     selo.title = formatarResumoSuspeito(suspeito); // dica ao passar o mouse
+    return selo;
+}
 
-    item.append(selo);
+// Planejamento:
+// Tema: nível de suspeita dos suspeitos do caso
+// Entrada: array de suspeitos (nome, nivel, status)
+// Processamento: soma os níveis com for...of (acumulador) e procura, com while,
+//                o primeiro suspeito de nível 3 (suspeita alta)
+// Saída: os dois valores, usados no painel de resumo
+// (virou função porque precisa ser recalculado toda vez que um suspeito novo é adicionado)
+function calcularSomaEPrimeiraAlta(lista) {
+    let soma = 0;
+    for (const suspeito of lista) {
+        soma += suspeito.nivel;
+    }
+
+    let indice = 0;
+    let primeiraAlta = null;
+    while (indice < lista.length && !primeiraAlta) {
+        if (lista[indice].nivel === 3) {
+            primeiraAlta = lista[indice];
+        }
+        indice++;
+    }
+
+    return { soma, primeiraAlta };
+}
+
+const itensSuspeitos = document.querySelectorAll('.suspeitos li');
+
+// guarda os dados de todos os suspeitos ANTES de mexer no HTML deles
+// (senão o selo que a gente cria depois entraria no textContent também)
+// "suspeitos" é o array principal: o resto do script lê e também ACRESCENTA nele
+const suspeitos = Array.from(itensSuspeitos, lerSuspeito);
+
+// Para cada suspeito que já veio no HTML, só falta criar e encaixar o selo
+itensSuspeitos.forEach((item, i) => {
+    item.append(criarSeloDeSuspeita(suspeitos[i]));
 });
+
+// Cria um <li> inteiro para um suspeito novo (usado quando o formulário é enviado)
+function criarItemSuspeito(suspeito) {
+    const item = document.createElement('li');
+    item.dataset.nivel = suspeito.nivel;
+    item.dataset.status = suspeito.status;
+    item.textContent = suspeito.nome; // nunca innerHTML com texto digitado pelo usuário
+    item.append(criarSeloDeSuspeita(suspeito));
+    return item;
+}
 
 // Resumo do caso
 // Monta um painel com totais, usando reduce para contar por nível
@@ -183,10 +199,122 @@ function montarResumoDoCaso(listaSuspeitos, totalEvidencias, somaDosNiveis, susp
     return painel;
 }
 
-const totalEvidencias = document.querySelectorAll('.evidencias li').length;
+// filter pega só os suspeitos de nível alto; map transforma cada um em um texto pronto
+function montarListaDestaque(suspeitosEmAlta) {
+    const linhasFormatadas = suspeitosEmAlta
+        .filter((suspeito) => classificarNivel(suspeito.nivel) === 'Alta')
+        .map((suspeito) => formatarResumoSuspeito(suspeito));
+
+    const secao = document.createElement('section');
+    secao.className = 'card destaque-suspeitos';
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = 'Suspeitos em destaque (nível alto)';
+    secao.append(titulo);
+
+    if (linhasFormatadas.length === 0) {
+        const vazio = document.createElement('p');
+        vazio.textContent = 'Nenhum suspeito de nível alto no momento.';
+        secao.append(vazio);
+        return secao;
+    }
+
+    const lista = document.createElement('ul');
+    linhasFormatadas.forEach((linha) => {
+        const item = document.createElement('li');
+        item.className = 'item-destaque';
+        item.textContent = linha;
+        lista.append(item);
+    });
+    secao.append(lista);
+    return secao;
+}
+
 const tituloDoCaso = document.querySelector('.conteudo h2');
 
-// só monta o painel se o título existir, pra não quebrar em outra página
-if (tituloDoCaso) {
-    tituloDoCaso.after(montarResumoDoCaso(suspeitos, totalEvidencias, somaNiveis, primeiraSuspeitaAlta));
+// Tira os painéis antigos e monta eles de novo com os dados atuais.
+// Chamada uma vez no carregamento, e de novo toda vez que um suspeito é adicionado.
+function renderizarResumo() {
+    document.querySelectorAll('.resumo-caso, .destaque-suspeitos').forEach((painelAntigo) => {
+        painelAntigo.remove();
+    });
+
+    const totalEvidencias = document.querySelectorAll('.evidencias li').length;
+    const { soma, primeiraAlta } = calcularSomaEPrimeiraAlta(suspeitos);
+
+    const painelResumo = montarResumoDoCaso(suspeitos, totalEvidencias, soma, primeiraAlta);
+    painelResumo.setAttribute('aria-live', 'polite'); // leitor de tela avisa quando o conteúdo muda
+
+    const painelDestaque = montarListaDestaque(suspeitos);
+
+    if (tituloDoCaso) {
+        tituloDoCaso.after(painelResumo);
+        painelResumo.after(painelDestaque);
+    }
+}
+
+renderizarResumo();
+
+// Eventos
+
+// (a) botão hambúrguer: alterna o menu e o aria-expanded, funciona com clique e com teclado
+// (um <button> real já recebe Enter/Espaço do teclado sozinho, sem código extra)
+const botaoHamburguer = document.querySelector('.menu-hamburguer');
+const menuPrincipal = document.querySelector('.menu');
+
+if (botaoHamburguer && menuPrincipal) {
+    botaoHamburguer.addEventListener('click', () => {
+        const vaiAbrir = botaoHamburguer.getAttribute('aria-expanded') !== 'true';
+        botaoHamburguer.setAttribute('aria-expanded', String(vaiAbrir));
+        botaoHamburguer.setAttribute('aria-label', vaiAbrir ? 'Fechar menu' : 'Abrir menu');
+        menuPrincipal.classList.toggle('menu-aberto', vaiAbrir);
+    });
+}
+
+// (b) delegação de eventos: UM listener no <ul>, não um em cada <li>
+// funciona também pros suspeitos criados depois pelo formulário
+const listaSuspeitosEl = document.querySelector('.suspeitos');
+
+if (listaSuspeitosEl) {
+    listaSuspeitosEl.addEventListener('click', (evento) => {
+        const item = evento.target.closest('li');
+        if (item) {
+            item.classList.toggle('selecionado');
+        }
+    });
+}
+
+// (c) busca: filtra os suspeitos pelo nome digitado
+const campoBusca = document.querySelector('#busca-suspeito');
+
+if (campoBusca && listaSuspeitosEl) {
+    campoBusca.addEventListener('input', () => {
+        const termo = campoBusca.value.toLowerCase();
+        listaSuspeitosEl.querySelectorAll('li').forEach((item) => {
+            item.hidden = !item.textContent.toLowerCase().includes(termo);
+        });
+    });
+}
+
+// Formulário "Registrar suspeito": cria o novo item, acrescenta no array
+// e manda o resumo se atualizar sozinho (item d)
+const formSuspeito = document.querySelector('#novo-suspeito form');
+
+if (formSuspeito && listaSuspeitosEl) {
+    formSuspeito.addEventListener('submit', (evento) => {
+        evento.preventDefault(); // não deixa a página recarregar
+
+        const nome = document.querySelector('#nome-suspeito').value.trim();
+        const nivel = Number(document.querySelector('#nivel-suspeito').value);
+        const status = document.querySelector('#status-suspeito').value;
+
+        if (!nome || !nivel) return; // campos obrigatórios vazios: não faz nada
+
+        const novoSuspeito = { nome, nivel, status };
+        suspeitos.push(novoSuspeito);
+
+        listaSuspeitosEl.append(criarItemSuspeito(novoSuspeito));
+        renderizarResumo();
+        formSuspeito.reset();
+    });
 }
