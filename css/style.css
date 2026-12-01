@@ -187,6 +187,13 @@ a:active {
     .menu {
         display: none;
     }
+
+    /* classe ligada/desligada pelo JS ao clicar no botão hambúrguer */
+    .menu.menu-aberto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
 }
 
 /* Topo e rodapé */
@@ -351,6 +358,7 @@ legend {
 
 input[type="text"],
 input[type="number"],
+input[type="search"],
 select,
 textarea {
     width: 100%;
@@ -417,6 +425,18 @@ button[type="submit"]:hover {
 
 .nivel-baixo {
     background: #107c41;
+}
+
+/* marca o suspeito clicado (delegação de eventos no JS) */
+.selecionado {
+    outline: 2px solid var(--fita);
+    outline-offset: 2px;
+    border-radius: var(--raio);
+}
+
+.item-destaque {
+    color: var(--azul-escuro);
+    font-weight: 600;
 }
 
 /* Resumo do caso (painel criado via JS, Aula 11) */
