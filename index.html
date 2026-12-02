@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projeto acadêmico: sistema fictício de acompanhamento de casos policiais.">
+    <meta name="description" content="Projeto acadêmico: sistema de acompanhamento de casos policiais.">
     <title>Sistema de Investigação Policial</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
@@ -152,18 +152,23 @@
                         <li>Depoimento de testemunha</li>
                         <li>Objeto encontrado no local</li>
                     </ul>
+                    <img src="assets/images/evidencia-01.jpg"
+                        alt="Perito forense com macacão de proteção branco e luvas azuis examina o local atrás da fita de isolamento 'CRIME SCENE - DO NOT ENTER', com um manequim de treinamento deitado no chão da sala">
                 </section>
 
                 <section class="card largo" id="depoimento">
                     <h3>Vídeo do depoimento</h3>
-                    <!-- TODO: quando tiver o vídeo real, adicionar 2º formato (webm), poster e <track> de legenda -->
-                    <video controls width="400">
-                        <source src="depoimento.mp4" type="video/mp4">
+                    <!-- preload="metadata": carrega só a duração/capa do vídeo, não o arquivo inteiro,
+                         já que ele não começa a tocar sozinho (precisa da pessoa clicar em play) -->
+                    <video controls width="400" preload="metadata" poster="assets/images/capa-depoimento.jpg">
+                        <source src="assets/videos/depoimento.mp4" type="video/mp4">
+                        <source src="assets/videos/depoimento.webm" type="video/webm">
+                        <track kind="captions" src="assets/videos/depoimento.vtt" srclang="pt-BR" label="Português"
+                            default>
                         Seu navegador não suporta vídeo.
                     </video>
                     <details class="transcricao">
                         <summary>Ler transcrição</summary>
-                        <p>Substitua este texto pela transcrição do depoimento.</p>
                     </details>
                 </section>
 
