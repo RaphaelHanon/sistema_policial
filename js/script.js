@@ -104,11 +104,12 @@ const CLASSE_DO_NIVEL = {
 // Cria o selinho (ícone do status + etiqueta do nível) de um suspeito
 function criarSeloDeSuspeita(suspeito) {
     const etiqueta = classificarNivel(suspeito.nivel);
+    const icone = iconeDoStatus(suspeito.status); // usado só na dica, não aparece no selo
 
     const selo = document.createElement('span');
     selo.className = 'selo-nivel ' + CLASSE_DO_NIVEL[etiqueta];
-    selo.textContent = `${iconeDoStatus(suspeito.status)} ${etiqueta}`;
-    selo.title = formatarResumoSuspeito(suspeito); // dica ao passar o mouse
+    selo.textContent = etiqueta;
+    selo.title = `${icone} ${formatarResumoSuspeito(suspeito)}`; // dica ao passar o mouse
     return selo;
 }
 
