@@ -1,4 +1,4 @@
-02/09/2026 - Avaliação em pares - Avaliação
+02/09/2026 - Avaliação em pares - Avaliação. a primeira dupla nao conseguiu me avaliar pois o notebook dele  travou todo pelo que ele disse, ai ele nao conseguiu me avaliar. O aluno foi Luiz. a segunda avaliação esta la em baixo
 
 Sistema Policial
 
@@ -90,7 +90,7 @@ Mapa dos requisitos
 | Eventos: botão aria-expanded, delegação, busca, resumo dinâmico, sem innerHTML | `js/script.js`, bloco "Eventos" (hambúrguer, lista de suspeitos, busca, formulário) |
 | Script no fim do body, com defer | `index.html`, `<script src="js/script.js" defer>` |
 
-Foi usado IA para me ajudar a aprender alguns assunto que tive dificuldade e para me ensinar a otimizar o código além de deixar ele semântico, ela me ajudou na validação de requisitos(principalmente no readme que havia esqueciido algumas coisas) e na correção de bugs que não consegui arrumar de jeito nenhum
+Foi usado IA para me ajudar a aprender alguns assunto que tive dificuldade e para me ensinar a otimizar o código além de deixar ele semântico, ela me ajudou na validação de requisitos(principalmente no readme que havia esqueciido algumas coisas) e na correção de bugs que não consegui arrumar de jeito nenhum e principalmente na correção ortografica
 
 Autor
 Raphael Hanon
