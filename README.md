@@ -98,3 +98,8 @@ RGM: 47405872
 Curso: Analise e deseenvolvimento de sistemas
 
 [GitHub](https://github.com/RaphaelHanon)
+
+01/12/2026 - Avaliação em pares - Avaliação
+O projeto atende ao que foi solicitado na atividade, apresentando uma boa estrutura e organização. Possui HTML, CSS e JavaScript, utilizados para construir a interface e suas funcionalidades. Também apresenta os elementos necessários para o funcionamento e desenvolvimento da proposta. No geral, está bem feito e cumpre os requisitos pedidos.
+
+
